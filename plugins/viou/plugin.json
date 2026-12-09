@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "viou",
+  "version": "0.1.0",
+  "description": "Use app design guidance and existing feedback to build better UI with Viou.",
+  "author": {
+    "name": "Viou",
+    "url": "https://www.viou.ai"
+  },
+  "homepage": "https://app.viou.ai/docs/mcp",
+  "repository": "https://github.com/viou-ai/viou-plugins",
+  "keywords": ["ui", "ux", "visual-design", "reviews"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "Viou",
+        "shortDescription": "App design guidance & feedback",
+        "longDescription": "Read app design guidance, inspect existing PR and Lens feedback, resolve findings, maintain team design decisions, and turn saved reports into useful updates.",
+        "developerName": "Viou",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://www.viou.ai",
+        "supportURL": "https://github.com/viou-ai/viou-plugins/issues",
+        "privacyPolicyURL": "https://www.viou.ai/privacy-policy",
+        "termsOfServiceURL": "https://www.viou.ai/terms-of-service",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "Plan the UI for this feature using our app's design guidance.",
+          "Read this PR's existing feedback and implement worthwhile improvements.",
+          "Extract highlights and visuals from our latest report."
+        ]
+      }
+    }
+  },
+  "license": "MIT"
+}

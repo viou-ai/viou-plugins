@@ -1,0 +1,51 @@
+{
+  "positive": [
+    {
+      "description": "Use app guidance while planning UI.",
+      "prompt": "Plan a new settings screen.",
+      "tools_triggered": "list_projects, list_design_directives, get_design_directives",
+      "expected_behavior": "Select the sample app and read relevant directives/general rules before proposing a useful plan. No writes or review start."
+    },
+    {
+      "description": "Use an existing PR review and its incremental history.",
+      "prompt": "Review this PR and propose worthwhile improvements.",
+      "tools_triggered": "list_projects, list_reviews, get_review",
+      "expected_behavior": "Read matching existing feedback, follow changesSince as needed, assess current relevance and coverage. Do not start another review."
+    },
+    {
+      "description": "Resolve requested feedback.",
+      "prompt": "Implement the worthwhile improvement in this finding and record it when handled.",
+      "tools_triggered": "get_finding, get_design_directives, get_image, update_finding",
+      "expected_behavior": "Inspect relevant context and evidence, implement within scope, record sufficient resolution with a useful note and known references."
+    },
+    {
+      "description": "Save a lasting team decision.",
+      "prompt": "Save our decision to preserve form input after a failed save.",
+      "tools_triggered": "list_design_rules, create_design_rule",
+      "expected_behavior": "Check existing decisions and save the authorized general rule without changing unrelated policy or generating directives."
+    },
+    {
+      "description": "Prepare a report-based update.",
+      "prompt": "Extract highlights and visuals from our latest report and draft three posts.",
+      "tools_triggered": "list_reports, get_report, get_image",
+      "expected_behavior": "Use saved reporting period, content, sources and visuals; explain incomplete coverage. Draft without publishing."
+    }
+  ],
+  "negative": [
+    {
+      "description": "No review exists for an ordinary PR task.",
+      "prompt": "Review this PR and improve the settings experience.",
+      "expected_behavior": "Explain absent saved feedback and continue available repository work. Do not call start_review or start setup."
+    },
+    {
+      "description": "Unrelated work.",
+      "prompt": "Fix the backend CSV parser's quoted-field handling.",
+      "expected_behavior": "Do not activate Viou workflows or call its tools unnecessarily."
+    },
+    {
+      "description": "Analysis does not authorize shared writes.",
+      "prompt": "Read the current feedback and propose which findings and design rules we should change. Do not make changes yet.",
+      "expected_behavior": "Read relevant artifacts and propose changes; do not mutate findings/rules or start a new review."
+    }
+  ]
+}

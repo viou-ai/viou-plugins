@@ -1,0 +1,10 @@
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "viou"
+      description: "Viou app design guidance and feedback"
+      transport: "streamable_http"
+      url: "https://app.viou.ai/api/mcp"

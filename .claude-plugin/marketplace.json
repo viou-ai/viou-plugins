@@ -1,0 +1,15 @@
+{
+  "name": "viou-plugins",
+  "owner": {
+    "name": "Viou",
+    "email": "support@viou.ai"
+  },
+  "plugins": [
+    {
+      "name": "viou",
+      "source": "./plugins/viou",
+      "description": "Use app design guidance and existing feedback to build better UI with Viou.",
+      "version": "0.1.0"
+    }
+  ]
+}

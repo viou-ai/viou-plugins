@@ -1,0 +1,9 @@
+{
+  "type": "oauth",
+  "authorizationUrl": "https://xafabafvfuliwsfyqxke.supabase.co/auth/v1/oauth/authorize",
+  "tokenUrl": "https://xafabafvfuliwsfyqxke.supabase.co/auth/v1/oauth/token",
+  "registrationUrl": "https://xafabafvfuliwsfyqxke.supabase.co/auth/v1/oauth/clients/register",
+  "client": {
+    "mode": "dcr"
+  }
+}

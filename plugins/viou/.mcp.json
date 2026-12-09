@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "viou": {
+      "type": "http",
+      "url": "https://app.viou.ai/api/mcp"
+    }
+  }
+}

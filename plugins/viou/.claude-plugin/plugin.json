@@ -1,0 +1,14 @@
+{
+  "name": "viou",
+  "version": "0.1.0",
+  "description": "Use app design guidance and existing feedback to build better UI with Viou.",
+  "author": {
+    "name": "Viou",
+    "url": "https://www.viou.ai"
+  },
+  "homepage": "https://app.viou.ai/docs/mcp",
+  "repository": "https://github.com/viou-ai/viou-plugins",
+  "keywords": ["ui", "ux", "visual-design", "reviews"],
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.viou.ai/privacy-policy"
+}

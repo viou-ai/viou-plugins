@@ -1,0 +1,20 @@
+{
+  "name": "viou-plugins",
+  "interface": {
+    "displayName": "Viou"
+  },
+  "plugins": [
+    {
+      "name": "viou",
+      "source": {
+        "source": "local",
+        "path": "./plugins/viou"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
