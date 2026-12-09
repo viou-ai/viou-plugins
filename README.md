@@ -17,3 +17,5 @@ pnpm package:submission
 ```
 
 The package command creates `dist/viou-0.1.0.zip` for native installation. The submission command creates `dist/viou-0.1.0-openai-submission.zip`, adding the OAuth metadata required by OpenAI's portal. Shared skills and identity are identical. It does not upload, publish, or change a client configuration. Validate native loading and behavior using the release checklist before publishing an update.
+
+Workflow text and packaging use the [MIT license](plugins/viou/LICENSE). Viou service and branding rights are separate.

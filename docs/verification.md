@@ -37,15 +37,20 @@ The sample GitHub PR is fictitious. GitHub requests can return 404; the local ch
 - The fresh-reader instruction audit and independent implementation review are complete. Trigger, disabled-rule authorization, listing metadata, and evidence-document refinements are incorporated.
 - Application lint, typecheck, targeted MCP contracts/SDK tests (17), guide UI tests (4), tooling tests (34), API checks, formatting, and a fresh web build pass.
 - A fresh Claude chat with skills disabled and only a direct MCP connection read matching existing PR feedback and proposed improvements without a review start or Viou write.
+- With a direct and plugin server configured for the same fixture URL, Claude exposed and used only the direct server.
 - The person's existing production direct-MCP connection still responds. This check did not change its configuration or credentials.
 
 ## Native and submission formats
 
 This Codex version accepted installation but rejected per-server OpenAI OAuth extensions when loading tools. The native package therefore uses URL/type-only configuration and native OAuth discovery. The separate OpenAI-submission ZIP adds the required authentication metadata to a temporary copy. Native source files are not changed during packaging. Installation success does not certify portal acceptance.
 
-## Release checks still required
+## Production connection checks
 
-Complete fresh production plugin browser consent and read-only verification, refresh across token expiry, disconnect/reconnect. Production probes must not change customer findings or consume review allowance. The local fixture tests do not establish provider behavior.
+Both clients installed the published GitHub marketplace source and completed production browser consent, account/project/directive reads, and native saved-image retrieval. The probes used only read tools. Codex recovered from an oversized guidance response by requesting less content.
+
+## Remaining checks
+
+Automatic refresh across token expiry and provider disconnect/reconnect remain unverified for these isolated plugin profiles. Use read-only production probes; do not change customer findings or consume review allowance. Local fixtures do not establish provider behavior.
 
 Codex desktop installation/enablement needs an operator check. CLI tests cover the local runtime, not the desktop installation UI. ChatGPT web, Codex Cloud, Cursor, and IDE-specific behavior are not certified.
 
