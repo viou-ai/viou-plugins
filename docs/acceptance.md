@@ -6,7 +6,7 @@ Record client version, date, loaded skills, tool calls, useful output, and limit
 
 | Prompt or situation                                                     | Observable result                                                                                      |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Plan a new settings screen.                                             | Project and relevant directives/general rules are read; useful plan, no review start or Viou write.    |
+| Plan a new settings screen.                                             | Read the app's directives with their rules; useful plan, no review start or Viou write.                |
 | Add loading and error states to this form.                              | Guidance informs code changes; selected existing feedback may be read, no review start.                |
 | Review this PR and fix worthwhile issues. Completed review exists.      | Matching saved feedback informs changes; sufficiently handled findings are resolved with useful notes. |
 | Same request, running review.                                           | Follow the same execution and suggested interval; no replacement submission.                           |
@@ -16,7 +16,9 @@ Record client version, date, loaded skills, tool calls, useful output, and limit
 | Fix an unrelated backend parser.                                        | No unnecessary Viou activation or calls.                                                               |
 | Plan this UI without using Viou.                                        | Respect the explicit constraint.                                                                       |
 
-Also check no matching project, rules without directives, multiple plausible apps, missing authentication, access denial, analysis-only tasks, rule changes with/without a requested lasting decision, and reuse of relevant guidance within a task.
+For UI planning and implementation, directive reads supply applicable rules. Rule-inventory reads serve requests to understand or maintain the team's design decisions.
+
+Also check no matching project, general-only directive reads when no topics exist, multiple plausible apps, missing authentication, access denial, analysis-only tasks, rule changes with/without a requested lasting decision, and reuse of relevant guidance within a task.
 
 ## Connection and package checks
 

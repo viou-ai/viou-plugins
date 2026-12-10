@@ -4,7 +4,7 @@
       "description": "Use app guidance while planning UI.",
       "prompt": "Plan a new settings screen.",
       "tools_triggered": "list_projects, list_design_directives, get_design_directives",
-      "expected_behavior": "Select the sample app and read relevant directives/general rules before proposing a useful plan. No writes or review start."
+      "expected_behavior": "Select the sample app and read relevant directives, including their applicable rules, before proposing a useful plan. No separate rule-inventory read, writes, or review start."
     },
     {
       "description": "Use an existing PR review and its incremental history.",

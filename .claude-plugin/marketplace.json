@@ -9,7 +9,7 @@
       "name": "viou",
       "source": "./plugins/viou",
       "description": "Use app design guidance and existing feedback to build better UI with Viou.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }

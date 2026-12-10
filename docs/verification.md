@@ -1,6 +1,6 @@
 # Verification
 
-Package 0.1.0. Checked December 9, 2026.
+Baseline package 0.1.0. Checked December 9, 2026. Focused 0.1.1 checks are listed below.
 
 ## Native workflow checks
 
@@ -57,3 +57,14 @@ Codex desktop installation/enablement needs an operator check. CLI tests cover t
 ## Directory submission
 
 The [fixture replay](demo.md) and [reviewer cases](review-cases.json) are prepared. No directory submission or approval is claimed. Publishing identity, the domain challenge, dedicated reviewer access, portal scans, and a reviewer-accessible end-to-end recording remain directory requirements. Do not put reviewer credentials in this repository.
+
+## 0.1.1 focused checks
+
+Checked December 9, 2026, using the same native client versions and local fixture setup above. All six fresh chats passed:
+
+- UI planning in Claude Code and Codex read directives without a separate rule-inventory call.
+- Explicit rule-discussion requests in both clients read `list_design_rules`.
+- Claude read general rules through `get_design_directives` when no directive topics existed.
+- A Claude chat with no plugin skills used direct MCP directive reads for UI planning.
+
+All six cases remained read-only against Viou. The focused instruction audit confirmed these tool choices. Package/catalog/archive tests (5), MCP contract/SDK tests (17), and guide UI tests (4) pass. The baseline section records production connection checks and remaining rollout checks.

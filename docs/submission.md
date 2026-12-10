@@ -19,7 +19,7 @@ Starting a real review is a deliberate sample-repository operation. Do not use c
 ## OpenAI
 
 1. Confirm the organization's publishing identity and submission permissions.
-2. Upload `dist/viou-0.1.0-openai-submission.zip` using With MCP.
+2. Upload `dist/viou-0.1.1-openai-submission.zip` using With MCP.
 3. Complete the portal's domain challenge on the permitted Viou host. Use the actual challenge value; do not commit it here.
 4. Connect through browser OAuth, scan tools, and resolve required findings.
 5. Use the five positive and three negative cases in `review-cases.json`; run them with the reviewer account.
