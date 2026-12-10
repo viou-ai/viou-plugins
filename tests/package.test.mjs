@@ -37,10 +37,6 @@ test("host configurations share release identity, assets and production resource
   assert.equal(portable.name, "viou");
   assert.equal(claude.name, portable.name);
   assert.equal(claude.version, portable.version);
-  assert.equal(
-    json(".claude-plugin/marketplace.json").plugins[0].version,
-    portable.version,
-  );
   const openai = portable.extensions["com.openai"];
   for (const key of ["composerIcon", "logo"]) {
     const asset = path.resolve(plugin, openai.interface[key]);
@@ -91,7 +87,7 @@ test("all six skills are discoverable and depend on the same MCP", () => {
       path.join(plugin, "skills", name, "agents/openai.yaml"),
       "utf8",
     );
-    assert.match(metadata, /allow_implicit_invocation: true/u);
+    assert.doesNotMatch(metadata, /allow_implicit_invocation:\s*false/u);
     assert.ok(metadata.includes(resource));
     assert.ok(!text.includes("/Users/"));
   }

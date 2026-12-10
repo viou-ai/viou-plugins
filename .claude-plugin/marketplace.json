@@ -1,5 +1,6 @@
 {
   "name": "viou-plugins",
+  "description": "Viou design guidance and feedback for Codex and Claude Code.",
   "owner": {
     "name": "Viou",
     "email": "support@viou.ai"
@@ -8,8 +9,7 @@
     {
       "name": "viou",
       "source": "./plugins/viou",
-      "description": "Use app design guidance and existing feedback to build better UI with Viou.",
-      "version": "0.1.0"
+      "description": "Use app design guidance and existing feedback to build better UI with Viou."
     }
   ]
 }
