@@ -1,15 +1,15 @@
 # Viou
 
-Build better application UI with design guidance and existing feedback from Viou. This package contains shared workflow skills and the hosted MCP connection for Codex and Claude Code.
+Use your app's design guidance, review feedback and saved visuals in Codex or Claude Code. [Connect your agent](https://app.viou.ai/docs/mcp) and sign in through your browser with your Viou account.
 
-Read the [installation and usage guide](https://github.com/viou-ai/viou-plugins#install) for setup commands, example prompts, updates, and existing connections. Complete browser sign-in and consent using your Viou account; your current organization permissions apply.
-
-For Claude Code, install from your shell with:
+To install from a terminal for Claude Code, run
 
 ```sh
 claude plugin install viou --marketplace viou-ai/viou-plugins
 ```
 
-[Connection help](https://app.viou.ai/docs/mcp) · [Manage connections](https://app.viou.ai/account/connections) · [Tested clients](https://github.com/viou-ai/viou-plugins/blob/main/MAINTAINING.md#compatibility) · [Support](https://github.com/viou-ai/viou-plugins/issues)
+The plugin uses your Viou permissions. It can record findings you resolve and save team design decisions you approve. It reads existing PR feedback first. New reviews use your organization's allowance and may post to GitHub.
+
+[Manage connections](https://app.viou.ai/account/connections) · [Compatibility](https://github.com/viou-ai/viou-plugins/blob/main/docs/verification.md#compatibility) · [Support](https://github.com/viou-ai/viou-plugins/issues)
 
 [Privacy](https://www.viou.ai/privacy-policy) · [Terms](https://www.viou.ai/terms-of-service) · [MIT license](LICENSE)

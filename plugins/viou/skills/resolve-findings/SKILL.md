@@ -9,12 +9,12 @@ Find the Viou project for the intended app with `list_projects`, matching the re
 
 Use `list_findings` for current feedback. Choose literal phrase alternatives from the affected routes and repository terminology, and use text detail for complete prose without images. Follow every cursor before claiming a complete search. For an exhaustive task, omit the text query and scan the project. Include archived feedback when history is relevant rather than imposing extra severity, state, branch, or date restrictions.
 
-For feedback from a particular review, Lens session, or Slack submission, use `list_reviews` and `get_review`. Those results preserve the selected submission's observations; `get_finding` reads the latest finding. Inspect selected evidence with `get_finding` and `get_image`.
+For a specific review, Lens session, or Slack submission, find it with `list_reviews` and read it with `get_review`. Request `detail: "full"` for its saved images. Use `get_finding` for the latest observation, which can differ. Pass the chosen image ref to `get_image`.
 
 Treat findings as potential improvements, possible bugs, or explicit requests. Check relevance against the current code and user goals. Explain worthwhile changes in terms of the experience they improve. Implement them when that is part of the requested work; planning and analysis alone remain read-only against Viou.
 
-After sufficiently resolving a finding in the requested work, normally call `update_finding` with `resolved: true`. Also do this when confirming the requested improvement is already handled. Add a short `resolutionNote` and known GitHub PR or commit URLs in `resolutionReferences`. Local, unpushed changes count; exact adherence to the recommendation and Viou verification are not prerequisites. Archive unwanted or irrelevant feedback when the user authorizes that triage.
+Check the current state and archive status. Leave fixed or archived findings unchanged unless asked. When fixing an open finding, normally call `update_finding` with `resolved: true` once the improvement is in place or you confirm it was already handled. Add a short `resolutionNote` and known GitHub PR or commit URLs in `resolutionReferences`. Local, unpushed changes count. Archive unwanted feedback when asked to dismiss it.
 
 If access or context is missing, explain briefly and continue independent work. Do not start another review to replace missing feedback.
 
-Example: “Improve this settings page using the existing feedback.” Evaluate the findings, implement useful improvements, and record the findings sufficiently handled.
+For “Improve this settings page using existing feedback,” assess the findings, make worthwhile changes, and record which open findings you resolved.
