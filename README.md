@@ -1,21 +1,13 @@
 # Viou plugins
 
-One Viou plugin for Codex and Claude Code, backed by the hosted Viou MCP.
+Use your app's design guidance and existing feedback in Codex or Claude Code. One Viou plugin includes the hosted MCP connection and shared skills.
 
-[Install and use Viou](plugins/viou/README.md) · [Verification status](docs/verification.md) · [Directory submission](docs/submission.md)
+## Install
 
-Customer workflow content lives in `plugins/viou/skills` and is shared between both clients. Host configuration files and catalogs wrap the same files. This repository contains no local server or customer credentials.
+Follow the [plugin install commands for Codex or Claude Code](plugins/viou/README.md#install). For guided setup or another agent, see [Connect your agent to Viou](https://app.viou.ai/docs/mcp).
 
-## Development
+In a new chat, try “Review this PR and fix the worthwhile UI issues.” The plugin checks existing feedback. A new Viou review starts only when you ask for one.
 
-Use Node 24.22.2 and pnpm 12.26.0.
+[Support](https://github.com/viou-ai/viou-plugins/issues) · [Testing and releases](docs/verification.md) · [Privacy](https://www.viou.ai/privacy-policy) · [Terms](https://www.viou.ai/terms-of-service)
 
-```sh
-pnpm test
-pnpm package
-pnpm package:submission
-```
-
-The package command creates `dist/viou-0.1.0.zip` for native installation. The submission command creates `dist/viou-0.1.0-openai-submission.zip`, adding the OAuth metadata required by OpenAI's portal. Shared skills and identity are identical. It does not upload, publish, or change a client configuration. Validate native loading and behavior using the release checklist before publishing an update.
-
-Workflow text and packaging use the [MIT license](plugins/viou/LICENSE). Viou service and branding rights are separate.
+The [MIT license](plugins/viou/LICENSE) covers the plugin's workflow text and packaging. Viou service and branding rights are separate.

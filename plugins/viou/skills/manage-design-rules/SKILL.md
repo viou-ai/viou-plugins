@@ -5,7 +5,7 @@ description: Save, discuss, revise, disable, or restore lasting UI, UX, and visu
 
 # Maintain team design decisions
 
-Find the app's Viou project and read `list_design_rules` before writing. Rules are human-editable decisions about what to do or avoid. Design directives are compiled guidance for reviewing and implementing the app's UI; use them for detailed context rather than editing them.
+Find the app's Viou project and read `list_design_rules` when discussing or editing rules. Rules are human-editable decisions used to produce design directives, the compiled guidance agents read when planning or implementing UI.
 
 Use `create_design_rule` for a requested new decision. General app rules need no directive association, even when the project has no directives. Associate a rule only with a relevant published directive returned by Viou.
 

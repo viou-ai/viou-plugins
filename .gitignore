@@ -1,4 +1,22 @@
+# Local packages and build output
+node_modules/
 dist/
 .cache/
-node_modules/
+*.zip
+*.log
+
+# Secrets and personal agent settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/.mcp.json
+.codex/
+**/.claude/settings.local.json
+
+# Editors and operating systems
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db

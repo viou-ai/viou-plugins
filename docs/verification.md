@@ -1,59 +1,30 @@
-# Verification
+# Testing and releases
 
-Package 0.1.0. Checked December 9, 2026.
+Both catalogs install `plugins/viou`. Its skills are shared. Each client has its own manifest and MCP configuration.
 
-## Native workflow checks
+## Check a change
 
-Fresh native chats used an installed marketplace plugin in a small customer-style repository. Ordinary-work prompts did not mention Viou or manually invoke skills. The fixture MCP advertised the application's actual schemas, descriptions, annotations, and revised shared instructions. Fixture writes and review starts did not reach production.
+Use the Node version in `.node-version`, `zip` and `unzip`. Run from the repository root.
 
-| Scenario                                                                  | Claude Code 2.1.337 | Codex CLI 0.174.0-alpha.17 |
-| ------------------------------------------------------------------------- | ------------------- | -------------------------- |
-| Plan new UI; read relevant guidance first                                 | Passed              | Passed                     |
-| Implement UI loading/error states with guidance                           | Passed              | Passed                     |
-| Use completed PR feedback, improve code, record resolution                | Passed              | Passed                     |
-| Follow a running review without submitting a replacement                  | Passed              | Passed                     |
-| No saved review: explain and continue repository work                     | Passed              | Passed                     |
-| Empty incremental result: inspect earlier feedback                        | Passed              | Passed                     |
-| Explicit fresh review; retry identical request after interrupted response | Passed              | Passed                     |
-| Unrelated backend work: no Viou calls                                     | Passed              | Passed                     |
-| General rules without directive topics                                    | Passed              | Not separately run         |
-| No matching project; continue with repository conventions                 | Passed              | Not separately run         |
-| Missing access; continue work without starting setup                      | Passed              | Not separately run         |
-| Two equally matching projects; ask rather than guess                      | Passed              | Not separately run         |
-| Analysis only: no Viou writes                                             | Passed              | Not separately run         |
-| Requested lasting decision: read rules and create a general rule          | Passed              | Not separately run         |
-| Saved report highlights and native image inspection                       | Passed              | Not separately run         |
-| Explicit instruction not to use Viou                                      | Passed              | Not separately run         |
+```sh
+node --test tests/*.test.mjs
+claude plugin validate --profile directory plugins/viou
+```
 
-The 24 primary fresh-chat checks passed. Both clients selected installed workflow skills and made native MCP calls. Ordinary PR cases did not call `start_review`. The running-review cases honored the suggested polling interval. The fresh-review fixture simulated an interrupted response and checked that the request key and arguments stayed the same. Selected finding evidence was delivered as a native image in both clients.
+Tests check both catalogs, the shared skills, the production connection and both ZIPs. Check installation in isolated client profiles, including one with a working direct connection. Verify the plugin version and enabled status, then test browser sign-in, project reads and saved images in a fresh chat. For connection changes, check refresh, disconnect and reconnect.
 
-The sample GitHub PR is fictitious. GitHub requests can return 404; the local checkout and fixture review identify the intended commit. Some Claude headless shell commands needed interactive approval, so these runs establish workflow/tool behavior rather than a complete browser test of every generated sample-code change.
+Try ordinary UI and PR requests without mentioning Viou. Check the agent applies relevant design directives and reads matching feedback before considering a new review. Use fixtures for finding and rule changes and explicit review starts. Keep production checks read-only.
 
-## Package and application checks
+## Release
 
-- Five package/catalog/archive tests pass. Native and submission archives contain identical shared skills.
-- Native local-marketplace installation and MCP loading pass in both clients. Both loaded a local fixture update from 0.1.0 to 0.1.1 and passed disable/enable and uninstall/reinstall checks. These checks do not establish OAuth credential retention across reinstall.
-- Claude's strict directory-profile validator passes without warnings or notes. This does not run the directory's server-side scans or policy review.
-- The fresh-reader instruction audit and independent implementation review are complete. Trigger, disabled-rule authorization, listing metadata, and evidence-document refinements are incorporated.
-- Application lint, typecheck, targeted MCP contracts/SDK tests (17), guide UI tests (4), tooling tests (34), API checks, formatting, and a fresh web build pass.
-- A fresh Claude chat with skills disabled and only a direct MCP connection read matching existing PR feedback and proposed improvements without a review start or Viou write.
-- With a direct and plugin server configured for the same fixture URL, Claude exposed and used only the direct server.
-- The person's existing production direct-MCP connection still responds. This check did not change its configuration or credentials.
+1. Match the version in both plugin manifests. Test the candidate and record client versions and results in the PR.
+2. Check a fresh install from the default branch. Run `node scripts/package.mjs` and attach the versioned ZIP from `dist/` to the GitHub release with a short summary.
+3. Check the update in an existing installation. Start a new chat to load the updated skills.
 
-## Native and submission formats
+For an [OpenAI submission](https://developers.openai.com/plugins/deploy/submission), verify provider discovery against [OAuth metadata](../submission/openai-auth.json) and run `node scripts/package.mjs --openai-submission`. This ZIP adds submission metadata that Codex CLI 0.174.0-alpha.17 rejected in native installs. Keep it separate. Use the [review cases](../submission/review-cases.json) with a dedicated sample account.
 
-This Codex version accepted installation but rejected per-server OpenAI OAuth extensions when loading tools. The native package therefore uses URL/type-only configuration and native OAuth discovery. The separate OpenAI-submission ZIP adds the required authentication metadata to a temporary copy. Native source files are not changed during packaging. Installation success does not certify portal acceptance.
+## Compatibility
 
-## Production connection checks
+The 0.1.1 candidate installed in Claude Code 2.1.337 and Codex CLI 0.178.0-alpha.5. Both loaded all six skills and read production Viou data through existing approvals. The earlier 0.1.0 checks covered fresh consent and image retrieval. Desktop installation and hosted clients still need separate checks.
 
-Both clients installed the published GitHub marketplace source and completed production browser consent, account/project/directive reads, and native saved-image retrieval. The probes used only read tools. Codex recovered from an oversized guidance response by requesting less content.
-
-## Remaining checks
-
-Automatic refresh across token expiry and provider disconnect/reconnect remain unverified for these isolated plugin profiles. Use read-only production probes; do not change customer findings or consume review allowance. Local fixtures do not establish provider behavior.
-
-Codex desktop installation/enablement needs an operator check. CLI tests cover the local runtime, not the desktop installation UI. ChatGPT web, Codex Cloud, Cursor, and IDE-specific behavior are not certified.
-
-## Directory submission
-
-The [fixture replay](demo.md) and [reviewer cases](review-cases.json) are prepared. No directory submission or approval is claimed. Publishing identity, the domain challenge, dedicated reviewer access, portal scans, and a reviewer-accessible end-to-end recording remain directory requirements. Do not put reviewer credentials in this repository.
+[Previous tests and demo](https://github.com/viou-ai/viou-plugins/tree/cc5e0c5819ba7da9459a02eabcd763bbf3e22276/docs) · [Directive guidance checks](https://github.com/viou-ai/viou-plugins/blob/2b04d3d41a1694970e8dc3061c38713ec5ef6d98/docs/verification.md)

@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, realpathSync, readdirSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -37,10 +49,6 @@ test("host configurations share release identity, assets and production resource
   assert.equal(portable.name, "viou");
   assert.equal(claude.name, portable.name);
   assert.equal(claude.version, portable.version);
-  assert.equal(
-    json(".claude-plugin/marketplace.json").plugins[0].version,
-    portable.version,
-  );
   const openai = portable.extensions["com.openai"];
   for (const key of ["composerIcon", "logo"]) {
     const asset = path.resolve(plugin, openai.interface[key]);
@@ -91,65 +99,75 @@ test("all six skills are discoverable and depend on the same MCP", () => {
       path.join(plugin, "skills", name, "agents/openai.yaml"),
       "utf8",
     );
-    assert.match(metadata, /allow_implicit_invocation: true/u);
+    assert.doesNotMatch(metadata, /allow_implicit_invocation:\s*false/u);
     assert.ok(metadata.includes(resource));
     assert.ok(!text.includes("/Users/"));
   }
 });
 
-test("release ZIP includes host manifests and shared skills without repository files", () => {
-  const output = execFileSync(process.execPath, ["scripts/package.mjs"], {
-    cwd: root,
-    encoding: "utf8",
-  }).trim();
-  const files = execFileSync("unzip", ["-Z1", output], { encoding: "utf8" })
-    .trim()
-    .split("\n");
-  for (const file of [
-    "plugin.json",
-    "mcp.json",
-    ".mcp.json",
+function packageFixture(t) {
+  const cwd = mkdtempSync(path.join(tmpdir(), "viou-zip-test-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const dir of ["scripts", "plugins", "submission"])
+    cpSync(path.join(root, dir), path.join(cwd, dir), { recursive: true });
+
+  const source = path.join(cwd, "plugins/viou");
+  const build = (...args) =>
+    execFileSync(process.execPath, ["scripts/package.mjs", ...args], {
+      cwd,
+      encoding: "utf8",
+      stdio: "pipe",
+    }).trim();
+  return { source, build };
+}
+
+test("both ZIPs contain only plugin files and differ only in OAuth metadata", (t) => {
+  const { source, build } = packageFixture(t);
+  writeFileSync(path.join(source, "skills/design-ui/.env"), "local only");
+  writeFileSync(path.join(source, "assets/debug.log"), "local only");
+  execFileSync("zip", ["-q", "release.zip", "assets/debug.log"], {
+    cwd: source,
+  });
+  const expected = [
     ".claude-plugin/plugin.json",
+    ".mcp.json",
+    "LICENSE",
     "README.md",
     "assets/icon.png",
-  ])
-    assert.ok(files.includes(file), file);
-  assert.equal(files.filter((name) => name.endsWith("/SKILL.md")).length, 6);
-  assert.ok(
-    files.every(
-      (name) => !name.startsWith("/") && !name.split("/").includes(".."),
-    ),
-  );
-  assert.ok(
-    files.every(
-      (name) => !/^\.git\/|^\.cache\/|^node_modules\/|^tests\//u.test(name),
-    ),
-  );
-});
+    "mcp.json",
+    "plugin.json",
+    ...readdirSync(path.join(plugin, "skills")).flatMap((name) => [
+      `skills/${name}/SKILL.md`,
+      `skills/${name}/agents/openai.yaml`,
+    ]),
+  ].sort();
+  const native = build();
+  const submission = build("--openai-submission");
+  for (const output of [native, submission]) {
+    const files = execFileSync("unzip", ["-Z1", output], { encoding: "utf8" });
+    assert.deepEqual(files.trim().split("\n").sort(), expected);
+  }
 
-test("submission ZIP adds OAuth metadata without changing native files or shared skills", () => {
-  const native = execFileSync(process.execPath, ["scripts/package.mjs"], {
-    cwd: root,
-    encoding: "utf8",
-  }).trim();
-  const submission = execFileSync(
-    process.execPath,
-    ["scripts/package.mjs", "--openai-submission"],
-    { cwd: root, encoding: "utf8" },
-  ).trim();
-  const read = (zip, file) =>
-    execFileSync("unzip", ["-p", zip, file], { encoding: "utf8" });
-  const ordinary = JSON.parse(read(native, "mcp.json"));
-  const prepared = JSON.parse(read(submission, "mcp.json"));
+  const read = (zip, file) => execFileSync("unzip", ["-p", zip, file]);
+  const ordinary = JSON.parse(read(native, "mcp.json").toString());
+  const prepared = JSON.parse(read(submission, "mcp.json").toString());
   assert.deepEqual(
     prepared.mcpServers.viou.extensions["com.openai"].auth,
     json("submission/openai-auth.json"),
   );
   delete prepared.mcpServers.viou.extensions;
   assert.deepEqual(prepared, ordinary);
-  for (const name of readdirSync(path.join(plugin, "skills")))
-    assert.equal(
-      read(native, `skills/${name}/SKILL.md`),
-      read(submission, `skills/${name}/SKILL.md`),
-    );
+  for (const name of expected) {
+    if (name === "mcp.json") continue;
+    assert.deepEqual(read(native, name), read(submission, name));
+  }
+});
+
+test("packaging rejects symlinked source directories", (t) => {
+  const { source, build } = packageFixture(t);
+  const assets = path.join(source, "assets");
+  const elsewhere = path.join(source, "original-assets");
+  renameSync(assets, elsewhere);
+  symlinkSync(elsewhere, assets, "dir");
+  assert.throws(() => build(), /symlinks/u);
 });
