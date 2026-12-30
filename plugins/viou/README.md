@@ -15,13 +15,19 @@ codex plugin marketplace add viou-ai/viou-plugins
 codex plugin add viou@viou-plugins
 ```
 
+If you haven’t signed in to Viou in Codex, run `codex mcp login viou` and approve access in your browser.
+
 **Claude Code**
 
 ```sh
 claude plugin install viou --marketplace viou-ai/viou-plugins
 ```
 
-Start a new chat and sign in to Viou through your browser if prompted. [Connection help](https://app.viou.ai/docs/mcp)
+Use `/mcp` in Claude Code to sign in to Viou if needed.
+
+## Try it
+
+Start a new chat and ask “Show me my Viou projects.” [Connection help](https://app.viou.ai/docs/mcp)
 
 The plugin uses your Viou permissions. It can record findings you resolve and save team design decisions you approve. It reads existing PR feedback first. New reviews use your organization's allowance and may post to GitHub.
 
