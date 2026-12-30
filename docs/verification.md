@@ -11,7 +11,9 @@ node --test tests/*.test.mjs
 claude plugin validate --profile directory plugins/viou
 ```
 
-Tests check both catalogs, the shared skills, the production connection and both ZIPs. Check installation in isolated client profiles, including one with a working direct connection. Verify the plugin version and enabled status, then test browser sign-in, project reads and saved images in a fresh chat. For connection changes, check refresh, disconnect and reconnect.
+Tests check both catalogs, the shared skills, the production connection and both ZIPs. Test setup in isolated profiles with and without a working direct connection. Check that the agent starts sign-in when needed and reuses existing access. If the current chat lacks tools, it should suggest a first task in a new chat without repeating setup.
+
+Verify the plugin version and enabled status, then test project reads and saved images in a fresh chat. For connection changes, check refresh, disconnect and reconnect.
 
 Try ordinary UI and PR requests without mentioning Viou. Check the agent applies relevant design directives and reads matching feedback before considering a new review. Use fixtures for finding and rule changes and explicit review starts. Keep production checks read-only.
 
@@ -24,6 +26,8 @@ Try ordinary UI and PR requests without mentioning Viou. Check the agent applies
 For an [OpenAI submission](https://developers.openai.com/plugins/deploy/submission), verify provider discovery against [OAuth metadata](../submission/openai-auth.json) and run `node scripts/package.mjs --openai-submission`. This ZIP adds submission metadata that Codex CLI 0.174.0-alpha.17 rejected in native installs. Keep it separate. Use the [review cases](../submission/review-cases.json) with a dedicated sample account.
 
 ## Compatibility
+
+Codex CLI 0.180.0-alpha.5.1 installed the 0.1.2 candidate from a local checkout and opened browser sign-in. Fresh consent was not completed. With an existing approval, Codex read production projects in a new chat and preserved a direct Viou connection. Claude Code 2.1.332 passed directory validation only.
 
 The 0.1.1 candidate installed in Claude Code 2.1.337 and Codex CLI 0.178.0-alpha.5. Both loaded all six skills and read production Viou data through existing approvals. The earlier 0.1.0 checks covered fresh consent and image retrieval. Desktop installation and hosted clients still need separate checks.
 
